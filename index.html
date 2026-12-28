@@ -43,6 +43,7 @@ button.s{background:#eee;font-weight:400}button.d{background:#fde2e2;color:#a00;
 <section id="gen" class="hide">
  <label>نوع الكود</label>
  <select id="t"><option value="l">تفعيل اشتراك (مربوط بالجهاز)</option><option value="r">إعادة تعيين كلمة المرور (صالح 3 أيام)</option><option value="x">عرض / شرح (أي جهاز، صالح 5 أيام)</option></select>
+ <label>النسخة</label><select id="pl"><option value="basic">بدون حجز أونلاين</option><option value="online">مع حجز أونلاين</option></select>
  <label>اسم العميل</label><input id="n">
  <label>رقم جهاز العميل</label><input id="d" class="ltr" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters">
  <label>تاريخ انتهاء الاشتراك</label><input id="e" type="date">
@@ -123,11 +124,11 @@ $('#g').onclick=async()=>{
  arm();const M=$('#m');M.className='e';
  const ty=$('#t').value,iso=x=>new Date(x-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
  let d=$('#d').value.trim().toUpperCase(),e=$('#e').value,n=$('#n').value.trim(),o;
- if(ty=='x'){o={n,d:'*',e:iso(Date.now()+5*864e5)}}
+ if(ty=='x'){o={n,p:$('#pl').value,d:'*',e:iso(Date.now()+5*864e5)}}
  else{
   if(!/^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(d)){M.textContent='تأكد من رقم الجهاز';return}
   if(ty=='r')o={t:'r',n,d,e:iso(Date.now()+3*864e5)};
-  else{if(!e){M.textContent='اختر تاريخ الانتهاء';return}o={n,d,e}}
+  else{if(!e){M.textContent='اختر تاريخ الانتهاء';return}o={n,p:$('#pl').value,d,e}}
  }
  const p=b64u(enc.encode(JSON.stringify(o)));
  const s=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIV,enc.encode(p));
